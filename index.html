@@ -1,246 +1,239 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Teddy World - Teddy Bear Shop</title>
-<link rel="stylesheet" href="style.css">
-
+<title>For Cartoon ❤️</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--wine:#350811;--maroon:#570f20;--red:#8f263d;--rose:#d58b9b;--gold:#d9b875;--cream:#fff2e9;--muted:#d9bfc2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#1e050b;color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit}
+#intro{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 30%,#7e1c34 0,#3a0916 45%,#160308 100%);position:relative;overflow:hidden}
+#intro:before,#intro:after{content:"";position:absolute;border:1px solid #d9b87555;border-radius:50%;width:75vw;height:75vw;max-width:850px;max-height:850px;animation:turn 28s linear infinite}
+#intro:after{width:60vw;height:60vw;animation-direction:reverse;animation-duration:36s}
+@keyframes turn{to{transform:rotate(360deg)}}
+.intro-inner{position:relative;z-index:2;max-width:650px}
+.tiny{letter-spacing:5px;text-transform:uppercase;font-size:.68rem;color:var(--gold)}
+.envelope{width:min(300px,75vw);height:190px;margin:35px auto 27px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 25px #0007);transition:.3s}
+.envelope:hover{transform:translateY(-7px)}
+.env-body{position:absolute;inset:0;background:linear-gradient(145deg,#a53a50,#5a1023);border:1px solid #d9b875;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#d9b875,#9d6a37);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:2}
+.seal{position:absolute;z-index:3;top:72px;left:calc(50% - 25px);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#6e1429;border:2px solid var(--gold);color:#f5d9a0;font-size:23px;box-shadow:0 3px 12px #27030b}
+.opened .env-flap{transform:rotateX(180deg)}
+.opened .seal{opacity:0;transition:.3s}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600}
+#intro h1{font-size:clamp(3.5rem,12vw,6.8rem);line-height:.9;color:#f7e4d1}
+#intro p{color:#e7c9c8;line-height:1.8;margin:18px auto;max-width:470px}
+.gold-btn{border:1px solid var(--gold);background:linear-gradient(135deg,#d8b879,#a77a42);color:#2b0710;border-radius:40px;padding:14px 28px;font-weight:700;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 28px #0005;transition:.25s}
+.gold-btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+#site{display:none;animation:fadein 1s ease}
+#site.visible{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.nav{position:sticky;top:0;z-index:30;background:#24050bdc;backdrop-filter:blur(14px);border-bottom:1px solid #d9b87544;padding:12px 16px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.nav a{color:#f0d8d2;text-decoration:none;font-size:.76rem;letter-spacing:1px}
+.nav a:hover{color:var(--gold)}
+section{padding:90px 20px;position:relative}
+.wrap{width:min(960px,100%);margin:auto}
+.kicker{text-align:center;text-transform:uppercase;letter-spacing:5px;color:var(--gold);font-size:.67rem}
+h2{text-align:center;font-size:clamp(2.7rem,7vw,4.8rem);line-height:1;margin:14px 0 25px;color:#f5d9c7}
+.lead{text-align:center;max-width:690px;margin:auto;color:#d9bec0;line-height:1.9;font-size:.98rem}
+.hero2{min-height:88vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#74172d 0,#3b0917 54%,#1e050b 100%);overflow:hidden}
+.hero2 h2{font-size:clamp(4rem,14vw,8rem);color:#f4d7c5}
+.hero2 .date{color:var(--gold);letter-spacing:4px;margin:20px 0}
+.letter{background:linear-gradient(145deg,#3c0a17,#24050c)}
+.letter-card{max-width:790px;margin:35px auto 0;padding:clamp(25px,5vw,55px);border:1px solid #d9b87570;border-radius:8px;background:linear-gradient(145deg,#fff1e6,#f2d9cf);color:#42101d;box-shadow:0 22px 65px #0005;line-height:2;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.letter-card p+p{margin-top:18px}
+.signature{text-align:right;margin-top:25px;color:#8f263d;font-weight:700}
+.gallery{background:#24050c}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:38px}
+.pic{height:clamp(230px,48vw,440px);overflow:hidden;border:1px solid #d9b87588;padding:5px;background:#4a0d1b;box-shadow:0 12px 28px #0005}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.pic:hover img{transform:scale(1.045)}
+.message{background:radial-gradient(ellipse at top,#67142a,#25050d 65%)}
+.paper{max-width:770px;margin:35px auto;padding:clamp(25px,5vw,48px);border:1px solid #d9b87566;background:#fff2e9;color:#47101e;text-align:center;line-height:2;font-family:'Cormorant Garamond',serif;font-size:1.35rem}
+.paper .ornament{color:#a87539;font-size:2rem;letter-spacing:12px;margin-bottom:15px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:38px}
+.tile{padding:24px 18px;text-align:center;background:linear-gradient(145deg,#5b1022,#310812);border:1px solid #d9b87566;line-height:1.8;color:#e8cfd0}
+.tile b{display:block;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:5px}
+.surprise{min-height:75vh;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#5c1023,#24050c)}
+.gift{font-size:5rem;display:block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(5deg)}}
+#surpriseText{display:none;max-width:680px;margin:25px auto 0;padding:25px;border:1px solid #d9b875;background:#fff1e8;color:#42101d;line-height:2;font-family:'Cormorant Garamond',serif;font-size:1.35rem}
+.final{background:#160308;text-align:center;padding:110px 20px}
+.final h2{color:var(--gold);font-size:clamp(3rem,9vw,6rem)}
+.final p{max-width:670px;margin:20px auto;color:#e6cdd0;line-height:2}
+.next{display:block;margin:35px auto 0}
+footer{text-align:center;padding:24px;color:#b88f98;background:#100207;font-size:.75rem;letter-spacing:1px}
+#up{position:fixed;right:17px;bottom:17px;z-index:40;border:1px solid var(--gold);border-radius:50%;width:44px;height:44px;background:#6e1429;color:#fff;font-size:20px;display:none}
+.spark{position:fixed;top:-20px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+@media(max-width:560px){section{padding:72px 16px}.photos{gap:9px}.pic{height:260px}.tiles{grid-template-columns:1fr}.nav{gap:11px}.nav a{font-size:.66rem}.letter-card,.paper{font-size:1.16rem}}
+
+.countdown-section{background:linear-gradient(145deg,#3a0815,#64152a);text-align:center}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:680px;margin:38px auto 0}
+.count-box{padding:22px 8px;border:1px solid #d9b87588;background:#ffffff0b;border-radius:16px;box-shadow:0 12px 28px #0003}
+.count-box strong{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,8vw,4rem);color:#f2d49a;line-height:1.1}
+.count-box span{display:block;margin-top:8px;font-size:.65rem;letter-spacing:2px;color:#e7c9c8}
+.count-note{margin-top:25px;color:#f0d3d1;letter-spacing:1px}
+@media(max-width:430px){.countdown-grid{gap:7px}.count-box{padding:17px 4px}.count-box span{font-size:.55rem;letter-spacing:1px}}
 
 </style>
 </head>
-
 <body>
-
-<!-- NAVBAR -->
-<header>
-    <div class="logo">🧸 Teddy World</div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#products">Collection</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
-
-<!-- HOME -->
-<div class="hero" id="home">
-
-    <div class="hero-content">
-
-        <h1>Welcome to <span>Teddy World!</span></h1>
-
-        <p>
-        Find your perfect cuddle partner!
-        Explore our adorable collection of soft,
-        cute and lovely teddy bears.
-        </p>
-
-        <a href="#products" class="btn">Shop Now 🧸</a>
-
-    </div>
-
+<div id="intro">
+ <div class="intro-inner">
+  <div class="tiny">A little birthday surprise</div>
+  <div class="envelope" id="envelope" onclick="openLetter()" role="button" aria-label="Open birthday letter">
+   <div class="env-body"></div><div class="env-flap"></div><div class="seal">♥</div>
+  </div>
+  <h1>For Cartoon</h1>
+  <p>A small page, made especially for your birthday.<br>Tap the envelope to open it.</p>
+  <button class="gold-btn" onclick="openLetter()">CLICK TO OPEN ✨</button>
+ </div>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
+<div id="site">
+ <nav class="nav">
+  <a href="#birthday">BIRTHDAY</a><a href="#letter">LETTER</a><a href="#photos">PHOTOS</a><a href="#wishes">WISHES</a><a href="#surprise">SURPRISE</a>
+ </nav>
+ <section class="hero2" id="birthday">
+  <div class="wrap">
+   <div class="kicker">Today is all about you</div>
+   <h2>Happy<br>Birthday</h2>
+   <div class="date">CARTOON · YOUR SPECIAL DAY</div>
+   <p class="lead">May today bring you warm smiles, a peaceful heart and countless little reasons to be happy.</p>
+   <button class="gold-btn next" onclick="go('letter')">CONTINUE ↓</button>
+  </div>
+ </section>
 
-    <div class="about">
+ <section class="letter" id="letter">
+  <div class="wrap">
+   <div class="kicker">Words from the heart</div><h2>A Birthday Letter</h2>
+   <div class="letter-card">
+    <p>Dear Cartoon,</p>
+    <p>Happy Birthday! ❤️ On your special day, I just want to wish you a life full of happiness, peace, good health and success. I hope this year brings you closer to everything you have been wishing for.</p>
+    <p>May you always have reasons to smile, strength when things feel difficult, and people around you who understand your worth. I hope your dreams slowly turn into reality and every new day gives you something beautiful to look forward to.</p>
+    <p>Life takes everyone on different paths, and sometimes things do not happen the way we once imagined. Still, a birthday is a lovely reason to pause and wish someone well. So today, I genuinely hope that life is gentle with you. May you find happiness in simple moments, confidence in your choices and peace in your heart.</p>
+    <p>Keep smiling, keep growing and keep being yourself. Enjoy your favourite things today, laugh without worrying about tomorrow, and make this birthday a day worth celebrating.</p>
+    <p>May the coming year surprise you with good news, new opportunities, meaningful connections and beautiful beginnings. You deserve all the good things that life has to offer.</p>
+    <p class="signature">With warm wishes ♡</p>
+   </div>
+   <button class="gold-btn next" onclick="go('photos')">NEXT PAGE ↓</button>
+  </div>
+ </section>
 
-        <img
-        src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=900"
-        alt="Cute teddy bear">
+ <section class="gallery" id="photos">
+  <div class="wrap">
+   <div class="kicker">Just pictures</div><h2>♡</h2>
+   <div class="photos">
+    <div class="pic"><img src="photo1.jpg" alt="Photo 1"></div>
+    <div class="pic"><img src="photo2.jpg" alt="Photo 2"></div>
+    <div class="pic"><img src="photo3.jpg" alt="Photo 3"></div>
+    <div class="pic"><img src="photo4.jpg" alt="Photo 4"></div>
+    <div class="pic"><img src="photo5.jpg" alt="Photo 5"></div>
+    <div class="pic"><img src="photo6.jpg" alt="Photo 6"></div>
+    <div class="pic"><img src="photo7.jpg" alt="Photo 7"></div>
+    <div class="pic"><img src="photo8.jpg" alt="Photo 8"></div>
+   </div>
+   <button class="gold-btn next" onclick="go('wishes')">NEXT PAGE ↓</button>
+  </div>
+ </section>
 
-        <div class="about-text">
 
-            <h2>About Our Teddy Shop</h2>
+ <section class="countdown-section" id="countdown">
+  <div class="wrap">
+   <div class="kicker">The special day is getting closer</div>
+   <h2>Countdown to 20 December</h2>
+   <p class="lead">A little wait until your special day, Cartoon. ❤️</p>
+   <div class="countdown-grid">
+    <div class="count-box"><strong id="days">00</strong><span>DAYS</span></div>
+    <div class="count-box"><strong id="hours">00</strong><span>HOURS</span></div>
+    <div class="count-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div class="count-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+   </div>
+   <p class="count-note" id="countNote">Counting down to 20 December ✨</p>
+  </div>
+ </section>
 
-            <p>
-            Welcome to Teddy World, your happy place
-            for adorable teddy bears and soft toys.
-            </p>
+ <section class="message" id="wishes">
+  <div class="wrap">
+   <div class="kicker">A few wishes for your year</div><h2>May Life Be Kind</h2>
+   <div class="tiles">
+    <div class="tile"><b>✦ Happiness</b>May happiness find you in the smallest and biggest moments.</div>
+    <div class="tile"><b>✦ Success</b>May your hard work open doors you have been waiting for.</div>
+    <div class="tile"><b>✦ Peace</b>May your heart feel lighter and your days feel calmer.</div>
+    <div class="tile"><b>✦ Good Health</b>May you stay healthy, safe and surrounded by positive energy.</div>
+    <div class="tile"><b>✦ Confidence</b>May you always believe in yourself and your abilities.</div>
+    <div class="tile"><b>✦ New Beginnings</b>May every new chapter bring something worth smiling about.</div>
+   </div>
+   <div class="paper">
+    <div class="ornament">✧ ♡ ✧</div>
+    I hope you never run out of reasons to laugh. I hope the things that once felt impossible become possible, and the things that once worried you become lessons that made you stronger. May this year be softer, brighter and kinder to you.
+   </div>
+   <button class="gold-btn next" onclick="go('surprise')">ONE LAST THING ↓</button>
+  </div>
+ </section>
 
-            <p>
-            We offer beautiful teddy bears in different
-            sizes, colours and styles. Every teddy is
-            perfect for gifting, decorating and cuddling.
-            </p>
+ <section class="surprise" id="surprise">
+  <div class="wrap">
+   <div class="kicker">A little surprise</div><h2>Something for You</h2>
+   <span class="gift">🎁</span>
+   <p class="lead">There's one more wish waiting. Tap below to open it.</p>
+   <button class="gold-btn next" onclick="showSurprise()">OPEN YOUR SURPRISE ♥</button>
+   <div id="surpriseText">Happy Birthday, Cartoon! ❤️ I hope you have a beautiful day and an even more beautiful year ahead. Wherever life takes you, may you always find love, laughter, courage and peace. Take care of yourself and keep shining. You deserve to be happy. 🌹</div>
+   <button class="gold-btn next" onclick="go('ending')">FINISH ↓</button>
+  </div>
+ </section>
 
-            <a href="#products" class="btn">Explore More</a>
+ <section class="final" id="ending">
+  <div class="kicker">With best wishes</div>
+  <h2>Stay Happy,<br>Cartoon. ❤️</h2>
+  <p>May your birthday be filled with warmth, and may the year ahead bring you everything your heart has been quietly hoping for. Happy Birthday once again. ✨</p>
+  <button class="gold-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">BACK TO START ↑</button>
+ </section>
+ <footer>Made with warm wishes · Happy Birthday Cartoon</footer>
+</div>
+<button id="up" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
 
-        </div>
+function updateCountdown(){
+ const now=new Date();
+ let year=now.getFullYear();
+ let target=new Date(year,11,20,0,0,0);
+ if(now.getTime()>target.getTime()) target=new Date(year+1,11,20,0,0,0);
+ const diff=Math.max(0,target-now);
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor((diff%86400000)/3600000);
+ const m=Math.floor((diff%3600000)/60000);
+ const s=Math.floor((diff%60000)/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+ document.getElementById('countNote').textContent=(d===0&&h===0&&m===0&&s===0)?'It is 20 December! Happy Birthday, Cartoon! ❤️':'Counting down to 20 December ✨';
+}
+updateCountdown();setInterval(updateCountdown,1000);
 
-    </div>
-
-</section>
-
-<!-- COLLECTION -->
-<section class="products" id="products">
-
-    <div class="heading">
-        <h2>Our Teddy Collection 🧸</h2>
-        <p>Choose your favourite teddy bear!</p>
-    </div>
-
-    <div class="product-container">
-
-        <div class="product-card">
-
-            <img
-            src="classic teddy.jpg"
-            alt="Classic teddy bear">
-
-            <h3>Classic Teddy</h3>
-            <p>Soft Brown Teddy Bear</p>
-            <div class="price">₹499</div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img
-            src="baby teddy.jpg"
-            alt="Baby teddy">
-
-            <h3>Baby Teddy</h3>
-            <p>Extra Soft Teddy</p>
-            <div class="price">₹699</div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img
-            src="cute teddy.jpg"
-            alt="Cute teddy">
-
-            <h3>Cute Teddy</h3>
-            <p>Lovely Gift Teddy</p>
-            <div class="price">₹899</div>
-
-        </div>
-
-        <div class="product-card">
-
-            <img
-            src="premium teddy.jpg"
-            alt="Premium teddy">
-
-            <h3>Premium Teddy</h3>
-            <p>Special Gift Collection</p>
-            <div class="price">₹1,299</div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- WHY CHOOSE US -->
-<section class="why">
-
-    <div class="heading">
-        <h2>Why Choose Us?</h2>
-        <p>Making every moment more special</p>
-    </div>
-
-    <div class="why-container">
-
-        <div class="why-card">
-            <div class="icon">🧸</div>
-            <h3>Soft Quality</h3>
-            <p>Soft and cuddly teddy bears.</p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">🎁</div>
-            <h3>Perfect Gifts</h3>
-            <p>Beautiful gifts for your loved ones.</p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">💗</div>
-            <h3>Lovely Designs</h3>
-            <p>Unique and adorable teddy designs.</p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">🚚</div>
-            <h3>Fast Delivery</h3>
-            <p>Convenient delivery to your doorstep.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- CONTACT FORM -->
-<section class="contact" id="contact">
-
-    <div class="heading">
-        <h2>Contact Us 💌</h2>
-        <p>We are happy to help you!</p>
-        <p>📍 Address: Jaipur, Rajasthan, India</p>
-
-        <p>📧 Email: teddyworld@gmail.com</p>
-
-        <p>📞 Phone: +91 82******47</p>
-
-        <p class="message">
-            Have questions about our cute teddy bears?
-            Send us a message. We would love to hear from you!
-        </p>
-    </div>
-
-        <!-- FORM -->
-        <form class="contact-form" action="#" method="post">
-
-            <input
-            type="text"
-            placeholder="Enter Your Name"
-            required>
-
-            <input
-            type="email"
-            placeholder="Enter Your Email"
-            required>
-
-            <input
-            type="tel"
-            placeholder="Enter Your Phone Number">
-
-            <textarea
-            rows="5"
-            placeholder="Write Your Message..."
-            required></textarea>
-
-            <button type="submit">
-            Send Message 💗
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-    <p>🧸 © 2026 Teddy World | All Rights Reserved 💗</p>
-
-</footer>
-
+function openLetter(){
+ const env=document.getElementById('envelope');env.classList.add('opened');
+ setTimeout(()=>{document.getElementById('intro').style.display='none';document.getElementById('site').classList.add('visible');window.scrollTo(0,0);confetti()},650);
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function showSurprise(){document.getElementById('surpriseText').style.display='block';confetti()}
+const up=document.getElementById('up');
+window.addEventListener('scroll',()=>up.style.display=window.scrollY>500?'block':'none');
+function confetti(){
+ const chars=['✦','♡','✧','•'];
+ for(let i=0;i<35;i++){
+  const s=document.createElement('span');s.className='spark';s.textContent=chars[Math.floor(Math.random()*chars.length)];
+  s.style.left=Math.random()*100+'vw';s.style.color=['#d9b875','#e7a2b0','#fff0e8'][i%3];
+  s.style.fontSize=(12+Math.random()*17)+'px';s.style.animationDuration=(3+Math.random()*3)+'s';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),6500);
+ }
+}
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
